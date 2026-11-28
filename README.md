@@ -59,6 +59,15 @@ requirements.txt                         ← ditulis notebook (Bagian 13)
 ```
 README ini disimpan di repository GitHub (root) dan di folder pengumpulan (`Kode/`), tidak di folder pipeline Drive. Folder pengumpulan juga berisi salinan `evidence/` dan diagram di `docs/`.
 
+## Jadwal otomatis (GitHub Actions)
+Workflow `.github/workflows/monthly_pipeline.yml` menjalankan pipeline di server GitHub setiap tanggal 1 pukul 09:00 WITA (`cron: "0 1 1 * *"` dalam UTC), tanpa Colab atau laptop yang menyala. Runner `scheduler_github/run_pipeline_gha.py` memanggil `run_pipeline()` dari kode notebook yang diekspor ke `bonus_airflow/dags/k5_pipeline/core.py`, jadi 11 task tetap dieksekusi berurutan. Runner memakai Python 3.12 dengan versi pandas, numpy, pyarrow, dan requests yang sama dengan `requirements.txt` (Colab memakai Python 3.13).
+- Hasil run (raw, processed, logs, dashboard) di-commit ke branch `data`, termasuk run yang gagal. `staging/` dan `work/` tidak disimpan.
+- Email polite pool dibaca dari repository secret `CROSSREF_EMAIL`.
+- Jalankan manual: tab **Actions** → *Monthly pipeline (Kelompok 5)* → **Run workflow**. `snapshot_date` kosong = snapshot hari ini (WITA); isi tanggal hanya untuk rerun/backfill snapshot yang raw-nya sudah ada di branch `data`.
+- Uji manual 2026-11-29 00:51 WITA: success, snapshot 2026-11-29, 209 request Crossref (0 gagal), 20.000 artikel, 23.670 jurnal, 3.729 match (18,64%), gate PASS + 2 WARNING (KPW tanpa kurs; `fx_date` 2026-11-28), durasi 397,7 detik.
+- Hanya satu penjadwal yang dipakai: DAG Airflow (bonus) perlu dibiarkan paused agar tidak ada dua run terjadwal di tanggal yang sama.
+- Salinan kedua file ada di folder pengumpulan `Kode/scheduler_github/` (file workflow disalin sebagai `monthly_pipeline.yml`).
+
 Bonus (tidak wajib): `bonus_airflow/` menjalankan pipeline yang sama dengan Apache Airflow di Docker dan membuat dashboard monitoring HTML statis. Cara menjalankan dan hasil ujinya ada di `bonus_airflow/README.md`.
 
 ## 5. Cara menjalankan
@@ -76,7 +85,7 @@ Dependency: `pip install -r requirements.txt`. File ini ditulis oleh notebook (B
 | `INGESTION_DATE = "YYYY-MM-DD"` | memproses snapshot tanggal tersebut. Jika raw-nya sudah lengkap, tidak ada request ke API. Jika belum lengkap, data hanya diambil bila tanggalnya sama dengan hari ini (WITA); selain itu ditolak |
 | `run_pipeline(snapshot_date)` | satu entry point untuk seluruh DAG; mengembalikan ringkasan run |
 | `scheduled_run()` | entry point untuk scheduler: `run_pipeline(<tanggal hari ini WITA>)` |
-| schedule | `0 9 1 * *` Asia/Makassar (tanggal 1 setiap bulan, 09:00 WITA) — **didefinisikan, belum diaktifkan** |
+| schedule | `0 9 1 * *` Asia/Makassar (tanggal 1 setiap bulan, 09:00 WITA). Notebook tetap manual; jadwal **aktif lewat GitHub Actions** (lihat "Jadwal otomatis") |
 
 Aturan 1 snapshot = 1 hari: snapshot yang belum lengkap hanya boleh diambil pada tanggal snapshot itu sendiri, karena ketiga sumber hanya menyediakan kondisi saat ini. Tanggal lain ditolak (`SnapshotDateError`) sebelum task pertama berjalan.
 
@@ -132,7 +141,7 @@ Status gate: `PASS`, `FAIL`, `NOT_REACHED` (cek STOP yang sempat jalan lolos, te
 - **Sampel acak berganti setiap snapshot.** Selisih angka antar snapshot bukan tren.
 - **Normalisasi ISSN membuang nilai yang formatnya tidak valid** (dijadikan kosong, tidak diperbaiki), sehingga sebagian artikel bisa jatuh ke `no_issn`.
 - `doaj_id` adalah nomor baris DOAJ setelah dedup pada snapshot tersebut, jadi tidak stabil antar snapshot.
-- **Schedule belum aktif.** Colab tidak berjalan 24/7; run dijalankan manual.
+- **Jadwal otomatis hanya lewat GitHub Actions.** Notebook Colab tetap manual. Jadwal GitHub dapat tertunda saat server ramai dan dinonaktifkan otomatis jika repository 60 hari tanpa aktivitas. Data run terjadwal tersimpan di branch `data` (sekitar 100 MB per snapshot), bukan di Google Drive.
 - Uji kegagalan (API error, crash saat publish, kandidat rusak) memakai **simulasi** di notebook.
 - Alert baru berupa file CSV, belum dikirim ke email/chat.
 - Kurs bisa tertinggal satu hari dari tanggal snapshot; selisihnya dicatat sebagai WARNING (`fx_date` ≠ `snapshot_date`).

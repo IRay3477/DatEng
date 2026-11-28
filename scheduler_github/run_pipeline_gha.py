@@ -5,6 +5,7 @@ Butuh env K5_BASE_DIR (folder data) dan PYTHONPATH=bonus_airflow/dags. CROSSREF_
 Selalu exit 0; status pipeline ditulis ke GITHUB_OUTPUT supaya langkah simpan data tetap jalan saat run gagal.
 """
 import os
+import re
 import sys
 import traceback
 
@@ -22,6 +23,10 @@ def write_output(**values):
 
 def main():
     snapshot_date = (sys.argv[1] if len(sys.argv) > 1 else "").strip() or None
+    if snapshot_date and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", snapshot_date):
+        print(f"snapshot_date tidak valid (harus YYYY-MM-DD): {snapshot_date!r}")
+        write_output(status="failed", run_id="", snapshot_date="invalid")
+        return
     status, run_id, used_date = "failed", "", snapshot_date or core.today_wita()
     try:
         summary = core.run_pipeline(snapshot_date)
