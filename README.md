@@ -31,7 +31,7 @@ Kurs API ─────┘                                                  └
    ─► processed/ atau processed_backfill/snapshot_date=<tgl>/      log & metadata ─► logs/
 ```
 11 task dalam `PIPELINE_DAG` (8 level), dijalankan berurutan sesuai topological order. Diagram DAG:
-![DAG](https://raw.githubusercontent.com/IRay3477/DatEng/main/docs/Diagram_DAG_Kelompok_5_Sprint_3.png)
+![DAG](https://raw.githubusercontent.com/IRay3477/DatEng/main/docs/Diagram_DAG_Kelompok_5_Final.png)
 
 ## 4. Struktur folder (Google Drive: `MyDrive/kelompok5_publication_pipeline/`)
 ```
