@@ -1,2 +1,3 @@
 run_id,run_type,snapshot_date,run_timestamp,status,failed_tasks,skipped_tasks,total_retries,duration_seconds,slowest_task,slowest_task_seconds,crossref_raw_rows,articles_rows,journals_rows,matched,match_rate_pct,quality_gate,stop_failed,warnings,snapshot_age_days,fx_date,error
 run_20261128T165159905308,normal,2026-11-29,2026-11-28T16:51:59.905308+00:00,success,-,0,0,397.7,extract_crossref,388.8,20000,20000,23670,3729,18.64,PASS,0,2,0,2026-11-28,
+run_20261128T234310120518,rerun,2026-11-29,2026-11-28T23:43:10.120518+00:00,success,-,0,0,5.0,raw_validation,3.7,20000,20000,23670,3729,18.64,PASS,0,2,0,2026-11-28,
