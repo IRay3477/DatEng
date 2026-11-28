@@ -112,6 +112,8 @@ Quality gate dijalankan pada kandidat output di `work/<run_id>` **sebelum** publ
   - 17 cek read-back pada Parquet + SQLite kandidat: row count = hasil transform, DOI tidak NULL dan tidak duplikat, schema kolom, kolom wajib tidak NULL, konsistensi `match_status`/`doaj_id`, foreign key, DOI Parquet = DOI SQLite.
 - **WARNING** (dicatat, publish tetap jalan): mata uang APC tanpa kurs, tahun terbit tidak valid, ISSN ambigu, `fx_date` ≠ `snapshot_date`, umur snapshot > 35 hari (tidak dicek untuk backfill).
 
+Schema validation yang diperiksa: kolom wajib, nilai wajib tidak kosong, primary key (DOI unik), foreign key, dan allowed values (`match_status`, basis dan nilai kurs). Tipe data dan format tanggal belum diperiksa sebagai rule (lihat bagian 10).
+
 Status gate: `PASS`, `FAIL`, `NOT_REACHED` (cek STOP yang sempat jalan lolos, tetapi run berhenti sebelum read-back), `NOT_RUN`. Hasil per rule: `logs/quality_reports/quality_report_<run_id>.csv`. Ringkasan per run: `logs/monitoring_summary.csv`; alert ERROR/WARNING: `logs/alerts.csv`.
 
 ## 8. Retry & failure policy
@@ -137,6 +139,7 @@ Status gate: `PASS`, `FAIL`, `NOT_REACHED` (cek STOP yang sempat jalan lolos, te
 - Belum ada lock untuk mencegah dua run berjalan bersamaan pada folder yang sama.
 - HTTP 429 diulang dengan backoff yang sama; header `Retry-After` belum dibaca.
 - Validasi memeriksa struktur, kelengkapan, dan konsistensi, belum akurasi nilai terhadap sumber aslinya.
+- Tipe data kolom dan format tanggal belum dicek sebagai rule (SQLite juga tidak menegakkan tipe yang dideklarasikan), dan cek skema SQLite hanya membandingkan jumlah kolom, bukan namanya.
 - DOAJ dan kurs hanya menyediakan data saat ini, sehingga snapshot lama tidak bisa diambil ulang.
 
 ## Hasil run acuan
