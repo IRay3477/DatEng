@@ -27,8 +27,6 @@ jobs:
     env:
       K5_BASE_DIR: ${{ github.workspace }}/k5_data
       PYTHONPATH: ${{ github.workspace }}/bonus_airflow/dags
-      CROSSREF_EMAIL: ${{ secrets.CROSSREF_EMAIL }}
-      REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
     steps:
       - uses: actions/checkout@v4
 
@@ -40,6 +38,8 @@ jobs:
         run: pip install requests==2.32.4 pandas==2.2.3 numpy==2.4.6 pyarrow==23.0.1 plotly==7.1.0
 
       - name: Ambil data lama dari branch data (raw, processed, logs)
+        env:
+          REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
         run: |
           if git ls-remote --exit-code --heads "$REPO_URL" data > /dev/null; then
             git clone --depth 1 --branch data "$REPO_URL" k5_data
@@ -50,21 +50,30 @@ jobs:
 
       - name: Jalankan pipeline
         id: pipeline
-        run: python scheduler_github/run_pipeline_gha.py "${{ inputs.snapshot_date }}"
+        env:
+          CROSSREF_EMAIL: ${{ secrets.CROSSREF_EMAIL }}
+          SNAPSHOT_DATE: ${{ inputs.snapshot_date }}   # lewat env, bukan disisipkan ke script (mencegah injeksi perintah)
+        run: python scheduler_github/run_pipeline_gha.py "$SNAPSHOT_DATE"
 
       - name: Simpan hasil ke branch data (juga untuk run gagal, agar log/alert tersimpan)
         if: always()
+        env:
+          RUN_ID: ${{ steps.pipeline.outputs.run_id }}
+          RUN_SNAPSHOT: ${{ steps.pipeline.outputs.snapshot_date }}
+          RUN_STATUS: ${{ steps.pipeline.outputs.status }}
         run: |
           cd k5_data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "Tidak ada perubahan"; exit 0; fi
-          git commit -m "data: ${{ steps.pipeline.outputs.run_id || 'run' }} snapshot ${{ steps.pipeline.outputs.snapshot_date }} (${{ steps.pipeline.outputs.status || 'failed' }})"
+          git commit -m "data: ${RUN_ID:-run} snapshot ${RUN_SNAPSHOT:-unknown} (${RUN_STATUS:-failed})"
           git push origin HEAD:data
 
       - name: Status akhir
         if: always()
+        env:
+          RUN_STATUS: ${{ steps.pipeline.outputs.status }}
         run: |
-          echo "Pipeline: ${{ steps.pipeline.outputs.status }}"
-          test "${{ steps.pipeline.outputs.status }}" = "success"
+          echo "Pipeline: ${RUN_STATUS}"
+          test "${RUN_STATUS}" = "success"
