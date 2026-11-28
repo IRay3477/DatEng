@@ -1,0 +1,70 @@
+# Jadwal bulanan pipeline Kelompok 5 di server GitHub (tidak butuh Colab, laptop, atau Docker menyala).
+# Kode pipeline = bonus_airflow/dags/k5_pipeline/core.py, diekspor dari notebook final (logika sama, run sequential).
+# Data (raw, processed, logs, dashboard) disimpan ke branch `data` di repo ini, tidak ke Google Drive.
+name: Monthly pipeline (Kelompok 5)
+
+on:
+  schedule:
+    - cron: "0 1 1 * *"          # 01:00 UTC = 09:00 WITA, tanggal 1 setiap bulan (bisa telat saat GitHub ramai)
+  workflow_dispatch:
+    inputs:
+      snapshot_date:
+        description: "Kosong = snapshot hari ini (WITA). Isi YYYY-MM-DD hanya untuk rerun/backfill snapshot yang raw-nya sudah ada di branch data."
+        required: false
+        default: ""
+
+permissions:
+  contents: write                # untuk push hasil ke branch data
+
+concurrency:
+  group: k5-pipeline             # tidak boleh ada dua run yang menulis branch data bersamaan
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      K5_BASE_DIR: ${{ github.workspace }}/k5_data
+      PYTHONPATH: ${{ github.workspace }}/bonus_airflow/dags
+      CROSSREF_EMAIL: ${{ secrets.CROSSREF_EMAIL }}
+      REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependency (versi sama dengan requirements.txt notebook)
+        run: pip install requests==2.32.4 pandas==2.2.3 numpy==2.4.6 pyarrow==23.0.1 plotly==7.1.0
+
+      - name: Ambil data lama dari branch data (raw, processed, logs)
+        run: |
+          if git ls-remote --exit-code --heads "$REPO_URL" data > /dev/null; then
+            git clone --depth 1 --branch data "$REPO_URL" k5_data
+          else
+            mkdir k5_data && cd k5_data && git init -b data && git remote add origin "$REPO_URL"
+            printf 'staging/\nwork/\n__pycache__/\n' > .gitignore
+          fi
+
+      - name: Jalankan pipeline
+        id: pipeline
+        run: python scheduler_github/run_pipeline_gha.py "${{ inputs.snapshot_date }}"
+
+      - name: Simpan hasil ke branch data (juga untuk run gagal, agar log/alert tersimpan)
+        if: always()
+        run: |
+          cd k5_data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Tidak ada perubahan"; exit 0; fi
+          git commit -m "data: ${{ steps.pipeline.outputs.run_id || 'run' }} snapshot ${{ steps.pipeline.outputs.snapshot_date }} (${{ steps.pipeline.outputs.status || 'failed' }})"
+          git push origin HEAD:data
+
+      - name: Status akhir
+        if: always()
+        run: |
+          echo "Pipeline: ${{ steps.pipeline.outputs.status }}"
+          test "${{ steps.pipeline.outputs.status }}" = "success"
