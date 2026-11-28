@@ -25,12 +25,15 @@ Integration key: **Print ISSN**, lalu **Online ISSN** bila Print ISSN tidak coco
 ## 3. Arsitektur
 ```
 Crossref API ─┐
-DOAJ CSV ─────┼─► raw/ (apa adanya + manifest) ─► raw_validation ─► clean_crossref ┐
-Kurs API ─────┘                                                  └► clean_doaj ─────┴─► integration
+DOAJ CSV ─────┼─► raw/ (apa adanya) ─► write_manifest ─► raw_validation ─► clean_crossref ┐
+Kurs API ─────┘                                                        └► clean_doaj ─────┴─► integration
    ─► load (Parquet + SQLite di work/<run_id>) ─► processed_validation (quality gate) ─► publish
    ─► processed/ atau processed_backfill/snapshot_date=<tgl>/      log & metadata ─► logs/
 ```
-11 task dalam `PIPELINE_DAG` (8 level), dijalankan berurutan sesuai topological order. Diagram DAG:
+Diagram arsitektur final:
+![Arsitektur final](https://raw.githubusercontent.com/IRay3477/DatEng/main/docs/Diagram_Arsitektur_Final_Kelompok_5.png)
+
+11 task dalam `PIPELINE_DAG` (8 level), dijalankan berurutan sesuai topological order. Diagram DAG (dependency antar-task):
 ![DAG](https://raw.githubusercontent.com/IRay3477/DatEng/main/docs/Diagram_DAG_Kelompok_5_Final.png)
 
 ## 4. Struktur folder (Google Drive: `MyDrive/kelompok5_publication_pipeline/`)
@@ -59,18 +62,18 @@ README ini disimpan di repository GitHub (root) dan di folder pengumpulan (`Kode
 Bonus (tidak wajib): `bonus_airflow/` menjalankan pipeline yang sama dengan Apache Airflow di Docker dan membuat dashboard monitoring HTML statis. Cara menjalankan dan hasil ujinya ada di `bonus_airflow/README.md`.
 
 ## 5. Cara menjalankan
-1. Buka notebook di Google Colab.
+1. Buka notebook `Kelompok_5_Scientific_Publication_Pipeline.ipynb` di Google Colab: [buka di Colab](https://colab.research.google.com/github/IRay3477/DatEng/blob/main/Kelompok_5_Scientific_Publication_Pipeline.ipynb).
 2. Buat secret `CROSSREF_EMAIL` di panel 🔑 **Secrets** (isi: email untuk polite pool Crossref) dan aktifkan **Notebook access**. Email tidak ditulis di kode.
 3. Atur `INGESTION_DATE` di sel konfigurasi (lihat bagian 6).
 4. Jalankan **Runtime → Restart and run all**. Notebook meminta izin mount Google Drive.
 
-Dependency: `pip install -r requirements.txt`. File ini ditulis oleh notebook (Bagian 13) dari versi package yang benar-benar terpasang di Colab saat run.
+Dependency: `pip install -r requirements.txt`. File ini ditulis oleh notebook (Bagian 13) dari versi package yang benar-benar terpasang di Colab saat run. Versi Python saat run: 3.13.16 (Google Colab), tercatat di baris komentar `requirements.txt`.
 
 ## 6. Parameter & mode run
 | Parameter / fungsi | Arti |
 |---|---|
-| `INGESTION_DATE = None` | snapshot = tanggal hari ini (WITA); data diambil dari ketiga API |
-| `INGESTION_DATE = "YYYY-MM-DD"` | memproses ulang snapshot raw yang sudah lengkap, tanpa request ke API |
+| `INGESTION_DATE = None` | snapshot = tanggal hari ini (WITA); data diambil dari ketiga API bila raw hari ini belum lengkap |
+| `INGESTION_DATE = "YYYY-MM-DD"` | memproses snapshot tanggal tersebut. Jika raw-nya sudah lengkap, tidak ada request ke API. Jika belum lengkap, data hanya diambil bila tanggalnya sama dengan hari ini (WITA); selain itu ditolak |
 | `run_pipeline(snapshot_date)` | satu entry point untuk seluruh DAG; mengembalikan ringkasan run |
 | `scheduled_run()` | entry point untuk scheduler: `run_pipeline(<tanggal hari ini WITA>)` |
 | schedule | `0 9 1 * *` Asia/Makassar (tanggal 1 setiap bulan, 09:00 WITA) — **didefinisikan, belum diaktifkan** |
@@ -78,6 +81,29 @@ Dependency: `pip install -r requirements.txt`. File ini ditulis oleh notebook (B
 Aturan 1 snapshot = 1 hari: snapshot yang belum lengkap hanya boleh diambil pada tanggal snapshot itu sendiri, karena ketiga sumber hanya menyediakan kondisi saat ini. Tanggal lain ditolak (`SnapshotDateError`) sebelum task pertama berjalan.
 
 `run_type` ditentukan otomatis: `normal` (snapshot terbaru, run pertama), `rerun` (snapshot terbaru yang pernah di-run), `backfill` (snapshot lebih lama dari snapshot lengkap terbaru).
+
+Contoh perintah. Tidak ada parameter `--mode`; mode dipilih otomatis dari tanggal yang diberikan. Di Colab, pemanggilan fungsi dijalankan di sel notebook:
+```python
+# di luar Colab: pip install -r requirements.txt
+run_pipeline("2026-11-26")   # snapshot terbaru yang raw-nya lengkap: normal (run pertama) atau rerun
+run_pipeline("2026-10-30")   # snapshot lama yang raw-nya lengkap: backfill → processed_backfill/snapshot_date=2026-10-30/
+run_pipeline()               # tanpa tanggal: snapshot hari ini (WITA); diambil dari API bila raw belum lengkap
+run_pipeline("2026-10-01")   # lebih lama dari snapshot terbaru dan raw tidak ada: backfill ditolak
+run_pipeline("2026-12-25")   # bukan hari ini dan raw tidak ada: ditolak (SnapshotDateError)
+```
+
+Parameter lain di sel konfigurasi (Bagian 0), terpisah dari kode task:
+
+| Parameter | Nilai | Arti |
+|---|---|---|
+| `MIN_YEAR` | 2011 | tahun terbit paling awal; tahun terakhir = tahun snapshot |
+| `CROSSREF_ROWS_PER_YEAR` | 1250 | kuota artikel per tahun terbit |
+| `CROSSREF_DELAY` | 1.0 | jeda antar-request Crossref (detik, polite pool); juga dasar backoff retry (2 dan 4 detik) |
+| `DOAJ_MIN_ROWS` | 20000 | batas minimum baris DOAJ (cek raw) |
+| `FX_MIN_CURRENCIES` | 100 | batas minimum jumlah mata uang (cek raw) |
+| `HTTP_MAX_RETRIES` | 3 | jumlah percobaan request HTTP |
+
+Batas freshness (`FRESHNESS_MAX_DAYS = 35`) didefinisikan di sel quality gate (Bagian 9).
 
 ## 7. Quality rules
 Quality gate dijalankan pada kandidat output di `work/<run_id>` **sebelum** publish.
@@ -90,7 +116,7 @@ Status gate: `PASS`, `FAIL`, `NOT_REACHED` (cek STOP yang sempat jalan lolos, te
 
 ## 8. Retry & failure policy
 - **Retry** hanya untuk request HTTP di task extract dan hanya untuk transient failure: timeout, koneksi putus, HTTP 429/5xx. Maksimal 3 percobaan, backoff 2 dan 4 detik.
-- **Langsung stop** untuk HTTP 4xx lain, schema berubah, key tidak unik, tipe data rusak, atau cek validasi gagal.
+- **Langsung stop** untuk HTTP 4xx lain, schema berubah (nama/jumlah kolom), key tidak unik, atau cek validasi gagal.
 - Task gagal → `failed`; hanya task turunannya yang `skipped`, cabang lain tetap berjalan.
 - Processed hanya diganti oleh task `publish`: salinan diverifikasi dulu, lalu swap; swap gagal → rollback; sesi mati di tengah swap → `recover_processed()` pada run berikutnya.
 
@@ -107,6 +133,10 @@ Status gate: `PASS`, `FAIL`, `NOT_REACHED` (cek STOP yang sempat jalan lolos, te
 - **Schedule belum aktif.** Colab tidak berjalan 24/7; run dijalankan manual.
 - Uji kegagalan (API error, crash saat publish, kandidat rusak) memakai **simulasi** di notebook.
 - Alert baru berupa file CSV, belum dikirim ke email/chat.
+- Kurs bisa tertinggal satu hari dari tanggal snapshot; selisihnya dicatat sebagai WARNING (`fx_date` ≠ `snapshot_date`).
+- Belum ada lock untuk mencegah dua run berjalan bersamaan pada folder yang sama.
+- HTTP 429 diulang dengan backoff yang sama; header `Retry-After` belum dibaca.
+- Validasi memeriksa struktur, kelengkapan, dan konsistensi, belum akurasi nilai terhadap sumber aslinya.
 - DOAJ dan kurs hanya menyediakan data saat ini, sehingga snapshot lama tidak bisa diambil ulang.
 
 ## Hasil run acuan
