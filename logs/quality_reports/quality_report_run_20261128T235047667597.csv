@@ -1,0 +1,35 @@
+run_id,snapshot_date,run_type,quality_gate,layer,dimension,rule,actual,expected,severity,result
+run_20261128T235047667597,2026-11-29,rerun,PASS,raw,completeness,crossref: tahun dengan jumlah artikel ≠ kuota,0,0,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,raw,completeness,crossref: total artikel = manifest,20000,20000,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,raw,completeness,crossref: DOI kosong,0,0,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,raw,validity,crossref: kolom ISSN_print & ISSN_electronic ada,True,True,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,raw,completeness,doaj: jumlah baris = manifest,23672,23672,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,raw,completeness,"doaj: jumlah baris ≥ 20,000",True,True,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,raw,validity,doaj: kolom kunci hilang,[],[],STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,raw,completeness,doaj: judul jurnal kosong,0,0,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,raw,validity,fx_rates: basis mata uang,USD,USD,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,raw,completeness,fx_rates: jumlah mata uang ≥ 100,True,True,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,raw,validity,fx_rates: kurs ≤ 0,0,0,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,raw,validity,fx_rates: kurs USD = 1,1.0,1,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,candidate,completeness,row count: Parquet articles = hasil transform,20000,20000,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,candidate,uniqueness,key: Parquet: DOI NULL,0,0,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,candidate,uniqueness,key: Parquet: DOI duplikat,0,0,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,candidate,validity,schema: Parquet: kolom sesuai,True,True,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,candidate,completeness,null: sample_year NULL,0,0,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,candidate,completeness,null: matched tanpa journal_title,0,0,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,candidate,consistency,konsistensi: is_matched_to_doaj ⇔ doaj_id terisi,True,True,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,candidate,consistency,konsistensi: match_status di luar daftar,0,0,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,candidate,completeness,row count: SQLite articles = hasil transform,20000,20000,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,candidate,completeness,row count: SQLite journals_doaj = hasil clean,23670,23670,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,candidate,uniqueness,key: SQLite: COUNT(DISTINCT doi) = COUNT(*),20000,20000,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,candidate,uniqueness,"key: SQLite: journal_license (doaj_id, license) duplikat",0,0,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,candidate,completeness,null: match_status NULL,0,0,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,candidate,completeness,null: APC converted tanpa fx_rate/fx_date,0,0,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,candidate,consistency,konsistensi: Pelanggaran foreign key,0,0,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,candidate,validity,schema: SQLite articles: jumlah kolom,20,20,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,candidate,consistency,konsistensi: DOI Parquet = DOI SQLite,True,True,STOP,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,processed,completeness,APC dengan mata uang tanpa kurs (currency_not_found),1,0,WARNING,WARN
+run_20261128T235047667597,2026-11-29,rerun,PASS,processed,validity,artikel dengan tahun terbit tidak valid,0,0,WARNING,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,processed,consistency,artikel berstatus ambiguous_issn,0,0,WARNING,PASS
+run_20261128T235047667597,2026-11-29,rerun,PASS,raw,timeliness,tanggal kurs = tanggal snapshot,2026-11-28,2026-11-29,WARNING,WARN
+run_20261128T235047667597,2026-11-29,rerun,PASS,candidate,timeliness,umur snapshot ≤ 35 hari (freshness),0,≤ 35,WARNING,PASS
