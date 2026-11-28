@@ -1,0 +1,3 @@
+time,run_id,snapshot_date,severity,source,message
+2026-11-29T00:58:37.588146+08:00,run_20261128T165159905308,2026-11-29,WARNING,quality_gate,"APC dengan mata uang tanpa kurs (currency_not_found): actual 1, expected 0"
+2026-11-29T00:58:37.588146+08:00,run_20261128T165159905308,2026-11-29,WARNING,quality_gate,"tanggal kurs = tanggal snapshot: actual 2026-11-28, expected 2026-11-29"

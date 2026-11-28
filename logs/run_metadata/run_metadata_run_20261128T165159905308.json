@@ -1,0 +1,268 @@
+{
+  "run_id": "run_20261128T165159905308",
+  "run_type": "normal",
+  "snapshot_date": "2026-11-29",
+  "run_timestamp_utc": "2026-11-28T16:51:59.905308+00:00",
+  "status": "success",
+  "error": null,
+  "quality_gate": "PASS",
+  "pipeline_version": "final-project-1.0",
+  "environment": {
+    "python": "3.12.16",
+    "requests": "2.32.4",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "pyarrow": "23.0.1"
+  },
+  "tasks": {
+    "extract_crossref": "success",
+    "extract_doaj": "success",
+    "extract_fx": "success",
+    "write_manifest": "success",
+    "raw_validation": "success",
+    "clean_crossref": "success",
+    "clean_doaj": "success",
+    "integration": "success",
+    "load": "success",
+    "processed_validation": "success",
+    "publish": "success"
+  },
+  "inputs": {
+    "manifest": {
+      "path": "raw/_manifests/manifest_2026-11-29.json",
+      "bytes": 1600,
+      "sha256": "85c35b6937d766ffe55b22e316f5ab63cba2c77c1d029fef56b0e19b5699c771"
+    },
+    "crossref": {
+      "endpoint": "https://api.crossref.org/works",
+      "records": 20000,
+      "files": [
+        {
+          "path": "raw/crossref/ingestion_date=2026-11-29/crossref_2011.jsonl.gz",
+          "bytes": 2081265,
+          "sha256": "a9df9b8c2b3b8bc0b3a144985da6af10199ae8c311f184715f8be7c275775a3a"
+        },
+        {
+          "path": "raw/crossref/ingestion_date=2026-11-29/crossref_2012.jsonl.gz",
+          "bytes": 2142167,
+          "sha256": "637091667ed8139962c34c15b1fee37428f52cad799519a4661f64be6e9c3015"
+        },
+        {
+          "path": "raw/crossref/ingestion_date=2026-11-29/crossref_2013.jsonl.gz",
+          "bytes": 2415736,
+          "sha256": "5f68651d5e1a45f30ef98bd9da4a59637a7dfbf5ee3b2827fcece8dd559d92d3"
+        },
+        {
+          "path": "raw/crossref/ingestion_date=2026-11-29/crossref_2014.jsonl.gz",
+          "bytes": 2403016,
+          "sha256": "b11cbca24899f11eb6d3b8654418b763c4c1e00de2912538ed84615965ea5841"
+        },
+        {
+          "path": "raw/crossref/ingestion_date=2026-11-29/crossref_2015.jsonl.gz",
+          "bytes": 2440495,
+          "sha256": "9858ad182756deb93c41514499495c6ef94f02e48758b4bfdda1e6a324d2005c"
+        },
+        {
+          "path": "raw/crossref/ingestion_date=2026-11-29/crossref_2016.jsonl.gz",
+          "bytes": 2511835,
+          "sha256": "1ea59c6b9e013867f3b8107a98502d042982a24f1209d9e96ad0649dc085333b"
+        },
+        {
+          "path": "raw/crossref/ingestion_date=2026-11-29/crossref_2017.jsonl.gz",
+          "bytes": 2432440,
+          "sha256": "28cb449465f95eeab86d14d268682b9119eae77158566ed0368b94e2c60f5582"
+        },
+        {
+          "path": "raw/crossref/ingestion_date=2026-11-29/crossref_2018.jsonl.gz",
+          "bytes": 2544914,
+          "sha256": "1f422f54770a62358967d5a081ddfd7dc6f1ad925e9eb71dd64fdef1c7a952ac"
+        },
+        {
+          "path": "raw/crossref/ingestion_date=2026-11-29/crossref_2019.jsonl.gz",
+          "bytes": 2770581,
+          "sha256": "d8e34406a4441cda4dcbaf3aa26b040a566e27ed6892717f00dc8f0aaa6abc6f"
+        },
+        {
+          "path": "raw/crossref/ingestion_date=2026-11-29/crossref_2020.jsonl.gz",
+          "bytes": 3225916,
+          "sha256": "82db0d07563a6e8e7e40dcffa915946463dbbef44734c91a2693ea4e6740a0ce"
+        },
+        {
+          "path": "raw/crossref/ingestion_date=2026-11-29/crossref_2021.jsonl.gz",
+          "bytes": 3440844,
+          "sha256": "6f0fc6af44b9c0d4e1b005450bcd7e30b2d7be6d18deba255167212eacbb003d"
+        },
+        {
+          "path": "raw/crossref/ingestion_date=2026-11-29/crossref_2022.jsonl.gz",
+          "bytes": 3537977,
+          "sha256": "1ee92de89f32adb99d36c4e29f1786c5bb21692e585f7b4a50326ebfd887b492"
+        },
+        {
+          "path": "raw/crossref/ingestion_date=2026-11-29/crossref_2023.jsonl.gz",
+          "bytes": 3450776,
+          "sha256": "a56e5b3a33799a1ef7039078f530d91557abe22fb11c0a57b4b003108dc0fbe9"
+        },
+        {
+          "path": "raw/crossref/ingestion_date=2026-11-29/crossref_2024.jsonl.gz",
+          "bytes": 3387430,
+          "sha256": "73b026779587a5af411ae31ce4158e269dfd4e02028a127e0d85afa8203d03c7"
+        },
+        {
+          "path": "raw/crossref/ingestion_date=2026-11-29/crossref_2025.jsonl.gz",
+          "bytes": 3798047,
+          "sha256": "1c6bf4c7e3d0f7a71a6e459cc77f355a11487d532cda3d3aa6aea8f5936df4bc"
+        },
+        {
+          "path": "raw/crossref/ingestion_date=2026-11-29/crossref_2026.jsonl.gz",
+          "bytes": 3965627,
+          "sha256": "f61dcb474349cb073d5299b8b162e79533a4f38842ca6022000de87a0effb61c"
+        }
+      ]
+    },
+    "doaj": {
+      "endpoint": "https://doaj.org/csv",
+      "records": 23672,
+      "file": {
+        "path": "raw/doaj/ingestion_date=2026-11-29/doaj_journals.csv",
+        "bytes": 26044241,
+        "sha256": "ad2ab675f5a9df9938c16645d1a0b5b8491c8dd20f3feb3e5a8815892e07eba3"
+      }
+    },
+    "fx_rates": {
+      "endpoint": "https://open.er-api.com/v6/latest/USD",
+      "provider_last_update_utc": "Sat, 28 Nov 2026 00:02:31 +0000",
+      "file": {
+        "path": "raw/fx_rates/ingestion_date=2026-11-29/fx_rates_usd.json",
+        "bytes": 4004,
+        "sha256": "bc3ecc90ed7495b1040c971716aa631f023ac2e0d298415957a7a078541b1c4d"
+      }
+    }
+  },
+  "row_counts": {
+    "crossref_raw": 20000,
+    "doaj_raw": 23672,
+    "fx_currencies": 166,
+    "articles": 20000,
+    "distinct_doi": 20000,
+    "journals": 23670,
+    "journal_license": 27678,
+    "matched_print_issn": 1625,
+    "matched_online_issn": 2104,
+    "ambiguous_issn": 0,
+    "no_issn": 154,
+    "not_matched_to_doaj": 16117
+  },
+  "output": {
+    "dir": "processed",
+    "published": true,
+    "articles_fingerprint": 10683660140386559235,
+    "files": [
+      {
+        "path": "processed/articles_enriched/issued_year=2011/e4451065e09c45f39c9bdc890e706599-0.parquet",
+        "bytes": 272321,
+        "sha256": "258a2e1ae53c239a83167fcfb34cbac9d775bd4cb186d1d75239c56a0ba1c06d"
+      },
+      {
+        "path": "processed/articles_enriched/issued_year=2012/e4451065e09c45f39c9bdc890e706599-0.parquet",
+        "bytes": 271000,
+        "sha256": "7429d2cf7333088fb482b9ee20f9f22eef45710cf142c3931db21833da3bf444"
+      },
+      {
+        "path": "processed/articles_enriched/issued_year=2013/e4451065e09c45f39c9bdc890e706599-0.parquet",
+        "bytes": 275786,
+        "sha256": "0aa5c9085828bc9f89ea4af275d2f0a94af9e7c778af474f0435ca5dbdcbd97a"
+      },
+      {
+        "path": "processed/articles_enriched/issued_year=2014/e4451065e09c45f39c9bdc890e706599-0.parquet",
+        "bytes": 279393,
+        "sha256": "4513f4622fa1ffd379c7619d3d66bb722826a12ae26c8884dff0f3e327887842"
+      },
+      {
+        "path": "processed/articles_enriched/issued_year=2015/e4451065e09c45f39c9bdc890e706599-0.parquet",
+        "bytes": 283410,
+        "sha256": "03f734e1a23b1bb28f7f0eaefbe67ce59e0c4bce1b6ecc990f4fceabb1e489e2"
+      },
+      {
+        "path": "processed/articles_enriched/issued_year=2016/e4451065e09c45f39c9bdc890e706599-0.parquet",
+        "bytes": 287221,
+        "sha256": "5d7afd79e13873735f3cd51da20824d49d921013fe305503f63df2377cf0e51c"
+      },
+      {
+        "path": "processed/articles_enriched/issued_year=2017/e4451065e09c45f39c9bdc890e706599-0.parquet",
+        "bytes": 289848,
+        "sha256": "f00e9092739f0f40cbbcabd08267a80c3e474ff49a6b044662c28a7efc6a6b74"
+      },
+      {
+        "path": "processed/articles_enriched/issued_year=2018/e4451065e09c45f39c9bdc890e706599-0.parquet",
+        "bytes": 300347,
+        "sha256": "e6f4cc38eb753ee86d05ae26cfc6cfcf518d4e5bc00eaba69a54b59b51a4820f"
+      },
+      {
+        "path": "processed/articles_enriched/issued_year=2019/e4451065e09c45f39c9bdc890e706599-0.parquet",
+        "bytes": 296590,
+        "sha256": "f798d47fc0907e1e378dc272bccd08a7c7b39d266a717d27aa93d30eeba15e52"
+      },
+      {
+        "path": "processed/articles_enriched/issued_year=2020/e4451065e09c45f39c9bdc890e706599-0.parquet",
+        "bytes": 309663,
+        "sha256": "1c5e180b0964bf58bfc9c6756ba9b5cb16dd1a61d5af5824a3cdb9c0446df131"
+      },
+      {
+        "path": "processed/articles_enriched/issued_year=2021/e4451065e09c45f39c9bdc890e706599-0.parquet",
+        "bytes": 309157,
+        "sha256": "a95e788ba331fb31ba38883a07e4e7070e7fd64a8ed5141348e15eb3e1dc8087"
+      },
+      {
+        "path": "processed/articles_enriched/issued_year=2022/e4451065e09c45f39c9bdc890e706599-0.parquet",
+        "bytes": 312544,
+        "sha256": "a766d6d30088fec1f50df4170974d68dee55bf68027537ff20d1106879c3df33"
+      },
+      {
+        "path": "processed/articles_enriched/issued_year=2023/e4451065e09c45f39c9bdc890e706599-0.parquet",
+        "bytes": 319366,
+        "sha256": "696aab4d6bd50a2aca1d14ed3cac672519a4d5794603f2c4c6d50bc0e4910c59"
+      },
+      {
+        "path": "processed/articles_enriched/issued_year=2024/e4451065e09c45f39c9bdc890e706599-0.parquet",
+        "bytes": 313495,
+        "sha256": "21ee886db12153ca70ae1e7e6109981e277411de48e9d7f975942d76362dff3b"
+      },
+      {
+        "path": "processed/articles_enriched/issued_year=2025/e4451065e09c45f39c9bdc890e706599-0.parquet",
+        "bytes": 322789,
+        "sha256": "9dc1f9b565b036e34c35752c6e6d6f2512f0dee319a27ff5c986ac66f6df4184"
+      },
+      {
+        "path": "processed/articles_enriched/issued_year=2026/e4451065e09c45f39c9bdc890e706599-0.parquet",
+        "bytes": 343527,
+        "sha256": "0a98a09b644bcfc879012f919041bba1e39cd0ca12ef56e6edce720718b4154a"
+      },
+      {
+        "path": "processed/fx_rates.parquet",
+        "bytes": 5810,
+        "sha256": "8cdcf35b83ebf1d46083fac738184ece87c4f8115000ec3bbb2d61dac889a5a7"
+      },
+      {
+        "path": "processed/journal_license.parquet",
+        "bytes": 162510,
+        "sha256": "6959c70a76494183fabd2ce9d8092866be9893f4ec2b6d39bf339e0881511fb9"
+      },
+      {
+        "path": "processed/journals_doaj.parquet",
+        "bytes": 2432211,
+        "sha256": "9f1fc23f615873e62894d61ce065eded25a400642c16cb54c15ba762c69fa26b"
+      },
+      {
+        "path": "processed/publications.db",
+        "bytes": 15577088,
+        "sha256": "d5bf21b8a5d5cb4bc183c0c07734df38cf235e0f9b7d514a7d7a6db3e16e8354"
+      }
+    ],
+    "note": null
+  },
+  "logs": {
+    "quality_report": "logs/quality_reports/quality_report_run_20261128T165159905308.csv",
+    "task_runs": "logs/task_runs.csv",
+    "monitoring_summary": "logs/monitoring_summary.csv"
+  }
+}
