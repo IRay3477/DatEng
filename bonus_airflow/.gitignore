@@ -1,0 +1,7 @@
+.env
+k5_data/
+logs/
+config/
+plugins/
+__pycache__/
+*.pyc

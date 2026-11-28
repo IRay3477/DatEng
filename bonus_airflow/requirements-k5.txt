@@ -1,0 +1,9 @@
+# Versi package pengolah data disamakan dengan requirements.txt notebook final (run Colab 2026-11-26),
+# supaya hasil Airflow bisa dibandingkan langsung dengan hasil Colab (articles_fingerprint).
+# requests TIDAK di-pin: image Airflow sudah membawa requests yang lebih baru dan provider Google
+# di image butuh requests>=2.33; requests hanya dipakai untuk HTTP, tidak mengubah hasil olah data.
+pandas==2.2.3
+numpy==2.4.6
+pyarrow==23.0.1
+# Tambahan khusus bonus: grafik dashboard.html
+plotly==7.1.0

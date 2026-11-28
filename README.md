@@ -56,6 +56,8 @@ requirements.txt                         ← ditulis notebook (Bagian 13)
 ```
 README ini disimpan di repository GitHub (root) dan di folder pengumpulan (`Kode/`), tidak di folder pipeline Drive. Folder pengumpulan juga berisi salinan `evidence/` dan diagram di `docs/`.
 
+Bonus (tidak wajib): `bonus_airflow/` menjalankan pipeline yang sama dengan Apache Airflow di Docker dan membuat dashboard monitoring HTML statis. Cara menjalankan dan hasil ujinya ada di `bonus_airflow/README.md`.
+
 ## 5. Cara menjalankan
 1. Buka notebook di Google Colab.
 2. Buat secret `CROSSREF_EMAIL` di panel 🔑 **Secrets** (isi: email untuk polite pool Crossref) dan aktifkan **Notebook access**. Email tidak ditulis di kode.
