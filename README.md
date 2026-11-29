@@ -76,7 +76,7 @@ Bonus (tidak wajib): `bonus_airflow/` menjalankan pipeline yang sama dengan Apac
 3. Atur `INGESTION_DATE` di sel konfigurasi (lihat bagian 6).
 4. Jalankan **Runtime → Restart and run all**. Notebook meminta izin mount Google Drive.
 
-Dependency: `pip install -r requirements.txt`. File ini ditulis oleh notebook (Bagian 13) dari versi package yang benar-benar terpasang di Colab saat run. Versi Python saat run: 3.13.16 (Google Colab), tercatat di baris komentar `requirements.txt`.
+Dependency: `pip install -r requirements.txt`. File ini ditulis oleh notebook (Bagian 13) dari versi package yang benar-benar terpasang di Colab saat run. Versi Python saat run: 3.13.18 (Google Colab), tercatat di baris komentar `requirements.txt`.
 
 ## 6. Parameter & mode run
 | Parameter / fungsi | Arti |
