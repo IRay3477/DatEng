@@ -57,7 +57,7 @@ logs/
 evidence/<skenario>/<run_id>/            ← salinan bukti run kunci + manifests/ + index.csv (Bagian 13)
 requirements.txt                         ← ditulis notebook (Bagian 13)
 ```
-README ini disimpan di repository GitHub (root) dan di folder pengumpulan (`Kode/`), tidak di folder pipeline Drive. Folder pengumpulan juga berisi salinan `evidence/` dan diagram di `docs/`.
+README ini disimpan di repository GitHub (root) dan di folder pengumpulan Google Drive (`project/`), tidak di folder pipeline Drive. Folder pengumpulan juga berisi notebook di `notebook/`, salinan `evidence/`, diagram di `docs/`, salinan data pipeline di `data/` (`raw/`, `processed/`, `processed_backfill/`), `bonus_airflow/`, dan `github_action/`.
 
 ## Jadwal otomatis (GitHub Actions)
 Workflow `.github/workflows/monthly_pipeline.yml` menjalankan pipeline di server GitHub setiap tanggal 1 pukul 09:00 WITA (`cron: "0 1 1 * *"` dalam UTC), tanpa Colab atau laptop yang menyala. Runner `scheduler_github/run_pipeline_gha.py` memanggil `run_pipeline()` dari kode notebook yang diekspor ke `bonus_airflow/dags/k5_pipeline/core.py`, jadi 11 task tetap dieksekusi berurutan. Runner memakai Python 3.12 dengan versi pandas, numpy, pyarrow, dan requests yang sama dengan `requirements.txt` (Colab memakai Python 3.13).
@@ -66,7 +66,7 @@ Workflow `.github/workflows/monthly_pipeline.yml` menjalankan pipeline di server
 - Jalankan manual: tab **Actions** → *Monthly pipeline (Kelompok 5)* → **Run workflow**. `snapshot_date` kosong = snapshot hari ini (WITA); isi tanggal hanya untuk rerun/backfill snapshot yang raw-nya sudah ada di branch `data`.
 - Uji manual 2026-11-29 00:51 WITA: success, snapshot 2026-11-29, 209 request Crossref (0 gagal), 20.000 artikel, 23.670 jurnal, 3.729 match (18,64%), gate PASS + 2 WARNING (KPW tanpa kurs; `fx_date` 2026-11-28), durasi 397,7 detik.
 - Hanya satu penjadwal yang dipakai: DAG Airflow (bonus) perlu dibiarkan paused agar tidak ada dua run terjadwal di tanggal yang sama.
-- Salinan kedua file ada di folder pengumpulan `Kode/scheduler_github/` (file workflow disalin sebagai `monthly_pipeline.yml`).
+- Salinan kedua file ada di folder pengumpulan `project/github_action/` (file workflow disalin sebagai `monthly_pipeline.yml`), bersama salinan branch `data` setelah tiga run uji (`raw/`, `processed/`, `logs/`, `dashboard/`).
 
 Bonus (tidak wajib): `bonus_airflow/` menjalankan pipeline yang sama dengan Apache Airflow di Docker dan membuat dashboard monitoring HTML statis. Cara menjalankan dan hasil ujinya ada di `bonus_airflow/README.md`.
 

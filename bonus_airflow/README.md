@@ -1,6 +1,6 @@
 # Bonus: Airflow + Dashboard Monitoring — Kelompok 5
 
-Bonus di luar kewajiban Final Project (Airflow dan dashboard tidak wajib). Folder ini disertakan di repository dan paket pengumpulan (`Kode/bonus_airflow/`), dan dibahas di laporan Bab 3.6. Pipeline yang sama dengan notebook final (Crossref + DOAJ + kurs → Parquet + SQLite) dijalankan oleh **Apache Airflow 3.3.2** di Docker. Setiap run menghasilkan **dashboard.html** statis.
+Bonus di luar kewajiban Final Project (Airflow dan dashboard tidak wajib). Folder ini disertakan di repository dan folder pengumpulan Google Drive (`project/bonus_airflow/`), dan dibahas di laporan Bab 3.6. Pipeline yang sama dengan notebook final (Crossref + DOAJ + kurs → Parquet + SQLite) dijalankan oleh **Apache Airflow 3.3.2** di Docker. Setiap run menghasilkan **dashboard.html** statis.
 
 ## Isi folder
 
@@ -21,7 +21,7 @@ bonus_airflow/
 ├─ tools/
 │  ├─ export_from_notebook.py   ekspor ulang core.py dari notebook final
 │  └─ make_failure_fixture.py   buat/hapus snapshot fixture untuk demo failure run
-├─ k5_data/                 data pipeline lokal (K5_BASE_DIR), terpisah dari Google Drive. TIDAK ikut repo/paket (lihat bawah)
+├─ k5_data/                 data pipeline lokal (K5_BASE_DIR), terpisah dari Google Drive. TIDAK ikut repo, tetapi ikut di Drive pengumpulan (lihat bawah)
 │  ├─ raw/                  salinan raw/ dari Drive (snapshot 2026-10-30, 2026-11-07, 2026-11-26)
 │  ├─ processed/, processed_backfill/, staging/, logs/, work/   dibuat oleh pipeline
 │  └─ dashboard/dashboard.html
@@ -70,9 +70,9 @@ semua task di atas → finalize_run → build_dashboard → check_run_status
 | `2026-10-30` | backfill → hasil ke `processed_backfill/snapshot_date=2026-10-30/` |
 | tanggal lain tanpa raw | ditolak di `prepare_run` (`SnapshotDateError`) |
 
-## Yang tidak ikut repo/paket
+## Yang tidak ikut repo
 
-`.env` (berisi email), `k5_data/` (raw, processed, logs, dashboard; ratusan MB), dan `logs/` Airflow tidak disertakan (lihat `.gitignore`). Untuk menjalankan ulang:
+`.env` (berisi email) tidak disertakan di repo maupun Drive pengumpulan. `k5_data/` (raw, processed, logs, dashboard; ratusan MB) dan `logs/` Airflow tidak masuk repo (lihat `.gitignore`), tetapi disertakan di Drive pengumpulan (`project/bonus_airflow/`) sebagai bukti hasil uji di laptop. Untuk menjalankan ulang:
 
 1. Buat folder `k5_data\raw\` lalu salin isi folder `raw/` dari Google Drive pipeline ke sana (minimal `crossref/`, `doaj/`, `fx_rates/` dan `_manifests/` untuk snapshot yang mau diproses). Tanpa raw, hanya snapshot hari ini yang bisa diambil (butuh `CROSSREF_EMAIL`).
 2. Folder `processed/`, `logs/`, `dashboard/`, dan lainnya dibuat otomatis oleh pipeline.
