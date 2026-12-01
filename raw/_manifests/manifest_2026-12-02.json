@@ -1,0 +1,61 @@
+{
+  "snapshot_date": "2026-12-02",
+  "completed_at": "2026-12-01T17:14:53.153249+00:00",
+  "sources": {
+    "crossref": {
+      "endpoint": "https://api.crossref.org/works",
+      "method": "stratified random sampling per tahun (parameter sample)",
+      "filter_template": "type:journal-article,from-pub-date:{tahun}-01-01,until-pub-date:{tahun}-12-31",
+      "quota_per_year": 1250,
+      "years": [
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "records": 20000,
+      "files": [
+        "crossref_2011.jsonl.gz",
+        "crossref_2012.jsonl.gz",
+        "crossref_2013.jsonl.gz",
+        "crossref_2014.jsonl.gz",
+        "crossref_2015.jsonl.gz",
+        "crossref_2016.jsonl.gz",
+        "crossref_2017.jsonl.gz",
+        "crossref_2018.jsonl.gz",
+        "crossref_2019.jsonl.gz",
+        "crossref_2020.jsonl.gz",
+        "crossref_2021.jsonl.gz",
+        "crossref_2022.jsonl.gz",
+        "crossref_2023.jsonl.gz",
+        "crossref_2024.jsonl.gz",
+        "crossref_2025.jsonl.gz",
+        "crossref_2026.jsonl.gz"
+      ]
+    },
+    "doaj": {
+      "endpoint": "https://doaj.org/csv",
+      "records": 23681,
+      "file": "doaj_journals.csv",
+      "size_bytes": 26051921
+    },
+    "fx_rates": {
+      "endpoint": "https://open.er-api.com/v6/latest/USD",
+      "provider_last_update_utc": "Tue, 01 Dec 2026 00:02:31 +0000",
+      "currencies": 166,
+      "file": "fx_rates_usd.json"
+    }
+  }
+}
